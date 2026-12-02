@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brecht</title>
+<link rel="stylesheet" href="/static/vendor/tabler/tabler-icons.min.css">
+<link rel="stylesheet" href="/static/vendor/prosemirror.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/looks.css">
+<link rel="stylesheet" href="/static/vendor/fonts/looks-fonts.css">
+<script>
+// The Look, remembered per browser; Brecht starts in Blue Sheep.
+const LOOK_KEY = "brechtLook";
+try { const l = localStorage.getItem(LOOK_KEY) ?? "sheep"; if (l) document.documentElement.dataset.look = l; } catch (e) {}
+</script>
+</head>
+<body class="brecht">
+<header class="top">
+  <a href="#/" class="brand" title="All your scripts">Brecht.</a>
+  <span id="crumb"></span>
+  <span class="spacer"></span>
+  <select id="look" class="look-pick" title="Look">
+    <option value="">Look: Standard</option><option value="sheep">Look: Blue Sheep</option>
+    <option value="sheep-blue">Look: Blue Sheep Blue</option>
+    <option value="sheep-night">Look: Blue Sheep Night</option><option value="sheep-pixel">Look: Blue Sheep Pixel</option>
+  </select>
+  <span id="me" class="muted"></span>
+</header>
+<div id="app"></div>
+<script>
+// The Look menu: a whole-app style, remembered in this browser; Standard removes it.
+const look = document.getElementById("look");
+look.value = document.documentElement.dataset.look || "";
+look.onchange = () => {
+  if (look.value) document.documentElement.dataset.look = look.value; else delete document.documentElement.dataset.look;
+  try { localStorage.setItem(LOOK_KEY, look.value); } catch (e) {}
+};
+</script>
+<script src="/static/brecht.js"></script>
+</body>
+</html>

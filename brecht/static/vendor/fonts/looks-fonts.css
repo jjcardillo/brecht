@@ -1,0 +1,5 @@
+/* The Blue Sheep looks' typefaces, kept in the app so they work offline (Geist Mono and Doto, SIL Open Font
+   License, from @fontsource 5.3.0). */
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(geist-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url(geist-mono-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Doto"; font-style: normal; font-weight: 900; font-display: swap; src: url(doto-latin-900-normal.woff2) format("woff2"); }

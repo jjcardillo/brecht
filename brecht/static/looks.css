@@ -1,0 +1,67 @@
+/* Blue Sheep: the site as it is. */
+:root[data-look="sheep"] {
+  --bg: #f7f8fa; --panel: #ffffff; --ink: #183db7; --muted: #757c8d; --line: #dbe0e8;
+  --accent: #244cc9; --accent-bg: #e3e8f3; --warn: #8a5a12; --warn-bg: #faf1e1;
+  --folder: linear-gradient(180deg, #dcebff 0%, #a2c9ff 55%, #5aa4ff 100%);
+  --lift: 0 6px 18px rgba(24, 61, 183, 0.10);
+  --film: #7a3fa8; --film-bg: #f4edfa; --soft: #eef1f6; --death: #b3261e;
+}
+/* Blue Sheep Blue: the site's blue mode (its theme switch, bottom right): off-white on cobalt. */
+:root[data-look="sheep-blue"] {
+  --bg: #1535e8; --panel: #102bbc; --ink: #f7f6f2; --muted: #c5cef8; --line: #f7f6f233;
+  --accent: #f7f6f2; --accent-bg: #2943c5; --warn: #ffd68a; --warn-bg: #3b2f8f;
+  --folder: linear-gradient(180deg, #dcebff 0%, #a2c9ff 55%, #5aa4ff 100%);
+  --lift: 0 8px 22px rgba(4, 14, 90, 0.35);
+  --film: #e3c8ff; --film-bg: #4a2fb0; --soft: #2943c5; --death: #ffb3a8;
+  --board-bg: #1230d6; --board-dot: #425eee; --node-bg: #102bbc; --node-ink: #f7f6f2; --node-line: #f7f6f24d; --node-muted: #c5cef8;
+}
+/* Blue Sheep Night: the same, after dark (navy). */
+:root[data-look="sheep-night"] {
+  --bg: #0b1026; --panel: #121a3a; --ink: #dce5ff; --muted: #8e98b8; --line: #243063;
+  --accent: #6fa8ff; --accent-bg: #1a2a5c; --warn: #e6b86a; --warn-bg: #2e2516;
+  --folder: linear-gradient(180deg, #4d7dff 0%, #2f5fe0 55%, #1d3fa8 100%);
+  --lift: 0 8px 22px rgba(0, 0, 0, 0.45);
+  --film: #c49be6; --film-bg: #2a2140; --soft: #1b2449; --death: #ff7a6b;
+  --board-bg: #0e1533; --board-dot: #26336a; --node-bg: #16204a; --node-ink: #dce5ff; --node-line: #2e3d7a; --node-muted: #8e98b8;
+}
+:root[data-look="sheep-night"] button.primary { color: #ffffff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), var(--lift); }
+/* Blue Sheep Pixel: the light look with the site's dot-matrix display type for headings. */
+:root[data-look="sheep-pixel"] {
+  --bg: #f7f8fa; --panel: #ffffff; --ink: #183db7; --muted: #757c8d; --line: #dbe0e8;
+  --accent: #244cc9; --accent-bg: #e3e8f3; --warn: #8a5a12; --warn-bg: #faf1e1;
+  --folder: linear-gradient(180deg, #dcebff 0%, #a2c9ff 55%, #5aa4ff 100%);
+  --lift: 0 6px 18px rgba(24, 61, 183, 0.10);
+  --film: #7a3fa8; --film-bg: #f4edfa; --soft: #eef1f6; --death: #b3261e;
+}
+
+/* The scene board in the light looks: the site's pale grey with blue dots. */
+:root[data-look="sheep"], :root[data-look="sheep-pixel"] { --board-bg: #f3f5f9; --board-dot: #cfd8ea; --node-line: #d3dbea; --node-muted: #757c8d; }
+
+/* What the three share. */
+:root[data-look^="sheep"] body { font: 14px/1.65 "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: -0.01em; }
+:root[data-look^="sheep"] .top { background: var(--bg); border-bottom-color: transparent; }
+:root[data-look^="sheep"] .brand { color: var(--ink); font-weight: 600; letter-spacing: -0.02em; }
+:root[data-look^="sheep"] nav.side { background: var(--bg); border-right-color: transparent; }
+:root[data-look^="sheep"] nav.side a.on { background: var(--panel); color: var(--ink); box-shadow: var(--lift); }
+:root[data-look^="sheep"] .card, :root[data-look^="sheep"] .stat { border-color: transparent; border-radius: 12px; box-shadow: var(--lift); }
+:root[data-look^="sheep"] button.primary {
+  background: var(--folder); color: #0f2a8a; border: 1px solid rgba(24, 61, 183, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--lift);
+}
+
+/* Anything drawn in the accent with white text: the accent is off-white here, so the text goes cobalt. */
+
+:root[data-look="sheep-blue"] .pill { color: var(--ink); }
+:root[data-look^="sheep"] .pill { border-radius: 4px; }
+:root[data-look^="sheep"] button { white-space: nowrap; }
+:root[data-look^="sheep"] input, :root[data-look^="sheep"] textarea, :root[data-look^="sheep"] select { border-radius: 8px; }
+
+/* Pixel: dotted display headings. */
+:root[data-look="sheep-pixel"] h1, :root[data-look="sheep-pixel"] .brand {
+  font-family: "Doto", "Geist Mono", monospace; font-weight: 900; letter-spacing: 0.02em;
+}
+:root[data-look="sheep-pixel"] h1 { font-size: 34px; line-height: 1.1; }
+:root[data-look="sheep-pixel"] h2 { font-family: "Doto", "Geist Mono", monospace; font-weight: 900; font-size: 22px; }
+
+/* The Look menu. */
+.look-pick { width: auto; padding: 4px 8px; font-size: 13px; color: var(--muted); }

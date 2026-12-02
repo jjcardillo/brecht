@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brecht</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  .gate { max-width: 380px; margin: 12vh auto; padding: 0 16px; }
+  .gate h1 { margin-bottom: 4px; }
+  .gate .card { margin-top: 18px; }
+  .gate button { width: 100%; margin-top: 16px; }
+  #msg { margin-top: 10px; color: var(--warn); min-height: 1.4em; }
+</style>
+</head>
+<body>
+<div class="gate">
+  <h1>Brecht.</h1>
+  <p class="muted" id="lead"></p>
+  <form class="card" id="form">
+    <div id="fields"></div>
+    <button class="primary" type="submit" id="go"></button>
+    <div id="msg" role="alert"></div>
+  </form>
+</div>
+<script>
+const invite = location.pathname.startsWith("/invite/");
+let setup = false;  // no owner yet, and we're on the Mac itself: make the owner account here
+const token = invite ? decodeURIComponent(location.pathname.split("/")[2] || "") : "";
+(async () => {
+  if (invite) return;
+  const st = await fetch("/api/setup").then((r) => r.json()).catch(() => ({}));
+  if (!st.needs_owner) return;
+  if (!st.here) { document.getElementById("lead").textContent = "This app hasn't been set up yet."; document.getElementById("form").hidden = true; return; }
+  setup = true;
+  document.getElementById("lead").textContent = "Create your owner account. You'll use this name and password to sign in, here and on the link.";
+  document.getElementById("fields").innerHTML = `<label for="name" style="margin-top:0">Your name</label><input id="name" value="" autocomplete="username" required>
+    <label for="pw">Choose a password (10 characters or more)</label><input id="pw" type="password" autocomplete="new-password" minlength="10" required>
+    <label for="pw2">Same again</label><input id="pw2" type="password" autocomplete="new-password" required>`;
+  document.getElementById("go").textContent = "Create account";
+})();
+document.getElementById("lead").textContent = invite
+  ? "You've been invited to a project. Choose a password to join (10 characters or more)."
+  : "Sign in to continue.";
+document.getElementById("fields").innerHTML = invite
+  ? `<label for="pw">Choose a password</label><input id="pw" type="password" autocomplete="new-password" minlength="10" required>
+     <label for="pw2">Same again</label><input id="pw2" type="password" autocomplete="new-password" required>`
+  : `<label for="name" style="margin-top:0">Name</label><input id="name" autocomplete="username" required>
+     <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>`;
+document.getElementById("go").textContent = invite ? "Join" : "Sign in";
+document.getElementById("form").onsubmit = async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("msg");
+  const pw = document.getElementById("pw").value;
+  const post = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.detail || r.statusText); return j; });
+  try {
+    if (setup) {
+      if (pw !== document.getElementById("pw2").value) throw new Error("The two passwords don't match.");
+      await post("/api/setup", { name: document.getElementById("name").value, password: pw });
+    } else if (invite) {
+      if (pw !== document.getElementById("pw2").value) throw new Error("The two passwords don't match.");
+      const { name } = await post("/api/invite", { token, password: pw });
+      await post("/api/login", { name, password: pw });
+    } else {
+      await post("/api/login", { name: document.getElementById("name").value, password: pw });
+    }
+    location.href = "/";
+  } catch (err) { msg.textContent = err.message; }
+};
+</script>
+</body>
+</html>
