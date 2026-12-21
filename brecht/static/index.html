@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="/static/vendor/fonts/looks-fonts.css">
 <script>
 // The Look, remembered per browser; Brecht starts in Blue Sheep.
-const LOOK_KEY = "brechtLook";
-try { const l = localStorage.getItem(LOOK_KEY) ?? "sheep"; if (l) document.documentElement.dataset.look = l; } catch (e) {}
+const LOOK_KEY = "brechtLook2"; // JJ, 21 Dec 2026: the default look for everything is Blue Sheep Night
+try { const l = localStorage.getItem(LOOK_KEY) ?? "sheep-night"; if (l) document.documentElement.dataset.look = l; } catch (e) {}
 </script>
 </head>
 <body class="brecht">
