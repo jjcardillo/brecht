@@ -54,6 +54,9 @@ async def signed_in(request, call_next):
     path = request.url.path
     if not path.startswith(OPEN_PATHS):
         u = auth.session_user(request.cookies.get(auth.COOKIE))
+        # On this Mac itself it is always the owner (JJ, 20 Dec 2026): no sign-in. Through a tunnel, sign in as before.
+        if not u and on_this_mac(request):
+            u = auth.owner()
         if not u:
             if path.startswith("/api/"):
                 return JSONResponse({"detail": "Please sign in."}, status_code=401)
@@ -68,7 +71,10 @@ async def signed_in(request, call_next):
 
 
 @app.get("/login")
-def login_page():
+def login_page(request: Request):
+    # On this Mac there is nothing to sign in to.
+    if on_this_mac(request) and auth.owner():
+        return RedirectResponse("/")
     return FileResponse(STATIC / "login.html")
 
 

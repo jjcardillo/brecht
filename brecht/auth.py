@@ -63,6 +63,11 @@ def user(name):
     return next((u for u in load()["users"] if u["name"].lower() == (name or "").lower()), None)
 
 
+def owner():
+    """The owner's account (the first one), or None while there is none yet."""
+    return next((u for u in load()["users"] if u["role"] == "owner"), None)
+
+
 def has_owner():
     return any(u["role"] == "owner" for u in load()["users"])
 
