@@ -30,7 +30,9 @@ func startServer() {
     let logs = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/brecht.log").path
     let p = Process()
     p.executableURL = URL(fileURLWithPath: "/bin/bash")
-    p.arguments = ["-c", "cd \"\(REPO)\" && nohup \"\(UV)\" run uvicorn brecht.server:app --host 127.0.0.1 --port 8770 >> \"\(logs)\" 2>&1 &"]
+    // Brecht's own Python first (works with no internet, on a plane say); uv only if that is missing, told not to go online.
+    let run = "if [ -x .venv/bin/uvicorn ]; then exec .venv/bin/uvicorn \"$@\"; else exec \"\(UV)\" run --offline uvicorn \"$@\"; fi"
+    p.arguments = ["-c", "cd \"\(REPO)\" && (nohup /bin/bash -c '\(run)' brecht brecht.server:app --host 127.0.0.1 --port 8770 >> \"\(logs)\" 2>&1 &)"]
     try? p.run()
     p.waitUntilExit()
 }
